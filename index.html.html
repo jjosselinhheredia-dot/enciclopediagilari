@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lenguajes de Programación + Quiz</title>
+  <style>
+        body{box-sizing:border-box;margin:0;padding:20px;min-height:100%;font-family:Arial,sans-serif;
+             background:linear-gradient(45deg,#ff9a9e,#fecfef,#fecfef,#a8edea);background-size:400% 400%;
+             animation:gradientShift 8s ease-in-out infinite;overflow-x:hidden;position:relative;}
+        @keyframes gradientShift{0%,100%{background-position:0 50%}50%{background-position:100% 50%}}
+        .stars{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:1}
+        .star{position:absolute;color:#ffd700;font-size:20px;animation:fall linear infinite}
+        @keyframes fall{0%{transform:translateY(-100px) rotate(0deg);opacity:1}100%{transform:translateY(calc(100vh + 100px)) rotate(360deg);opacity:0}}
+        .badge, .footer-img{animation:bounce 4s ease-in-out infinite;}
+        @keyframes bounce{0%,100%{transform:translateY(0) rotate(-3deg);}50%{transform:translateY(-15px) rotate(3deg);}}
+        .container{position:relative;z-index:2;max-width:1200px;margin:0 auto}
+        .header{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px}
+        .main-title{font-size:2.5rem;font-weight:bold;text-align:center;color:#333;text-shadow:2px 2px 4px rgba(0,0,0,.3);font-style:italic;animation:titlePulse 3s ease-in-out infinite}
+        @keyframes titlePulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.7;transform:scale(1.05)}}
+        .grid-container{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin:40px 0}
+        .language-btn{padding:20px;border:none;border-radius:15px;font-size:1.1rem;font-weight:bold;color:#333;cursor:pointer;transition:all .3s ease;
+                      box-shadow:0 4px 15px rgba(0,0,0,.2);display:flex;align-items:center;justify-content:center;gap:10px;min-height:80px;animation:circularMove 5s ease-in-out}
+        @keyframes circularMove{0%,100%{transform:translate(0,0) rotate(0deg)}25%{transform:translate(30px,-30px) rotate(90deg)}50%{transform:translate(0,-60px) rotate(180deg)}75%{transform:translate(-30px,-30px) rotate(270deg)}}
+        .language-btn:hover{transform:scale(1.1) rotate(5deg);box-shadow:0 6px 20px rgba(0,0,0,.3)}
+        .swift{background:linear-gradient(135deg,#ffb366,#ff8c42)}.javascript{background:linear-gradient(135deg,#c8a2c8,#9370db)}
+        .c-lang{background:linear-gradient(135deg,#ffb3ba,#ff6b6b)}.ruby{background:linear-gradient(135deg,#a8e6cf,#7fcdcd)}
+        .php{background:linear-gradient(135deg,#b3ffb3,#90ee90)}.cpp{background:linear-gradient(135deg,#ffd4a3,#ffb347)}
+        .python{background:linear-gradient(135deg,#b3d9ff,#87ceeb)}.html{background:linear-gradient(135deg,#ffb3e6,#ffb6c1)}
+        .csharp{background:linear-gradient(135deg,#fff2b3,#f0e68c)}.java{background:linear-gradient(135deg,#d3d3d3,#c0c0c0)}
+        .css{background:linear-gradient(135deg,#ffff99,#ffffe0)}
+        .footer{display:flex;justify-content:center;margin-top:40px}
+        .modal{display:none;position:fixed;z-index:1000;left:0;top:0;width:100%;height:100%;background:rgba(0,0,0,.8)}
+        .modal-content{background:#fff;margin:5% auto;padding:30px;border-radius:20px;width:80%;max-width:600px;max-height:80%;overflow-y:auto;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+        .close{color:#aaa;float:right;font-size:28px;font-weight:bold;cursor:pointer;line-height:1}.close:hover{color:#000}
+        .code-example{background:#f4f4f4;padding:15px;border-radius:8px;font-family:'Courier New',monospace;margin:10px 0;border-left:4px solid #007acc}
+        .badge{height:80px;width:auto;filter:drop-shadow(0 4px 6px rgba(0,0,0,.3))}
+        .footer-img{height:150px;width:auto;border-radius:1rem;box-shadow:0 8px 20px rgba(0,0,0,.25)}
+        .logo-inside{height:28px;margin-right:6px;vertical-align:middle}
+
+        /* --- QUIZ --- */
+        #quizSec{background:rgba(255,255,255,.6);border-radius:20px;padding:20px;margin:40px 0;box-shadow:0 4px 15px rgba(0,0,0,.2);}
+        #quizSec h2{text-align:center;margin-bottom:15px;color:#333;}
+        .question{font-weight:bold;margin:15px 0 8px;color:#222;}
+        .quizOptions{display:flex;flex-direction:column;gap:8px;}
+        .quizOptions button{padding:8px 12px;border:none;border-radius:8px;background:#007acc;color:#fff;font-size:1rem;cursor:pointer;transition:.3s;}
+        .quizOptions button:hover{background:#005a9e;transform:scale(1.02);}
+  </style>
+</head>
+<body>
+  <div class="stars" id="stars"></div>
+  <div class="container">
+    <header class="header">
+      <img src="lobos%20cobaej.jpg" alt="LOBOS COBAEJ" class="badge">
+      <h1 class="main-title" id="mainTitle">Lenguajes de Programación</h1>
+      <img src="logo.jpg" alt="Logo COBAEJ" class="badge">
+    </header>
+
+    <div class="grid-container">
+      <button class="language-btn swift" onclick="showLanguageInfo('swift')">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/9/9d/Swift_logo.svg" alt="Swift" class="logo-inside"> Swift
+      </button>
+      <button class="language-btn ruby" onclick="showLanguageInfo('ruby')">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/7/73/Ruby_logo.svg" alt="Ruby" class="logo-inside"> Ruby
+      </button>
+      <button class="language-btn python" onclick="showLanguageInfo('python')">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/c/c3/Python-logo-notext.svg" alt="Python" class="logo-inside"> Python
+      </button>
+      <button class="language-btn javascript" onclick="showLanguageInfo('javascript')">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/9/99/Unofficial_JavaScript_logo_2.svg" alt="JavaScript" class="logo-inside"> JavaScript
+      </button>
+      <button class="language-btn php" onclick="showLanguageInfo('php')">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/2/27/PHP-logo.svg" alt="PHP" class="logo-inside"> PHP
+      </button>
+      <button class="language-btn html" onclick="showLanguageInfo('html')">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/6/61/HTML5_logo_and_wordmark.svg" alt="HTML" class="logo-inside"> HTML
+      </button>
+      <button class="language-btn c-lang" onclick="showLanguageInfo('c')">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/1/19/C_Logo.png" alt="C" class="logo-inside"> C
+      </button>
+      <button class="language-btn cpp" onclick="showLanguageInfo('cpp')">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/1/18/ISO_C%2B%2B_Logo.svg" alt="C++" class="logo-inside"> C++
+      </button>
+      <button class="language-btn css" onclick="showLanguageInfo('css')">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/d/d5/CSS3_logo_and_wordmark.svg" alt="CSS" class="logo-inside"> CSS
+      </button>
+      <button class="language-btn csharp" onclick="showLanguageInfo('csharp')">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/4/4f/Csharp_Logo.png" alt="C#" class="logo-inside"> C#
+      </button>
+      <button class="language-btn java" onclick="showLanguageInfo('java')">
+        <img src="https://upload.wikimedia.org/wikipedia/en/3/30/Java_programming_language_logo.svg" alt="Java" class="logo-inside"> Java
+      </button>
+    </div>
+
+    <!-- QUIZ SECTION -->
+    <section id="quizSec">
+      <h2>Quiz Rápido</h2>
+      <div id="quizContainer"></div>
+    </section>
+
+    <footer class="footer">
+      <img src="macarrones-las-chicas-superpoderosas-900x600.jpg" alt="Powerpuff Girls Macarrones" class="footer-img">
+    </footer>
+  </div>
+
+  <div id="languageModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal()">&times;</span>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <script>
+  /***************  QUIZ  *****************/
+  const quiz=[
+    {
+      q:"¿Qué lenguaje se ejecuta directamente en el navegador sin necesidad de compilación?",
+      opts:["Python","JavaScript","C++","PHP"],
+      ans:1
+    },
+    {
+      q:"¿Cuál es el lenguaje principal utilizado para dar estilos visuales a una página web?",
+      opts:["HTML","SQL","CSS","Java"],
+      ans:2
+    },
+    {
+      q:"¿Qué lenguaje es conocido por su uso en ciencia de datos y machine learning?",
+      opts:["Ruby","Python","Swift","C#"],
+      ans:1
+    }
+  ];
+
+  function buildQuiz(){
+    const container=document.getElementById('quizContainer');
+    quiz.forEach((question,index)=>{
+      const div=document.createElement('div');
+      div.className='questionDiv';
+      div.innerHTML=`<div class="question">${index+1}. ${question.q}</div>
+                     <div class="quizOptions">
+                       ${question.opts.map((opt,i)=>
+                         `<button onclick="checkAnswer(${index},${i})">${opt}</button>`).join('')}
+                     </div>`;
+      container.appendChild(div);
+    });
+  }
+  function checkAnswer(qIndex,optIndex){
+    if(optIndex===quiz[qIndex].ans){
+      alert("¡Respuesta correcta!");
+    }else{
+      alert("Respuesta incorrecta. Inténtalo de nuevo.");
+    }
+  }
+  buildQuiz();
+
+  /***************  ORIGINAL CODE  *****************/
+  const defaultConfig={main_title:"Lenguajes de Programación",powers_title:"Powers Girls"};
+  let config={...defaultConfig};
+  const languageData={swift:{name:"Swift",type:"Alto nivel, compilado",characteristic:"Lenguaje moderno y seguro para desarrollo iOS/macOS",usage:"Aplicaciones móviles iOS, aplicaciones macOS, desarrollo de apps nativas",code:`// Ejemplo Swift\nvar mensaje = "¡Hola, mundo!"\nprint(mensaje)\n\nfunc saludar(nombre: String) -> String {\n    return "Hola, \\(nombre)!"\n}`},javascript:{name:"JavaScript",type:"Alto nivel, interpretado",characteristic:"Lenguaje dinámico para web interactiva y aplicaciones",usage:"Desarrollo web frontend, backend (Node.js), aplicaciones móviles",code:`// Ejemplo JavaScript\nconst mensaje = "¡Hola, mundo!";\nconsole.log(mensaje);\n\nfunction saludar(nombre) {\n    return \`Hola, \${nombre}!\`;\n}`},c:{name:"C",type:"Bajo nivel, compilado",characteristic:"Lenguaje fundamental, eficiente y de control directo del hardware",usage:"Sistemas operativos, drivers, programación de sistemas, microcontroladores",code:`// Ejemplo C\n#include <stdio.h>\n\nint main() {\n    printf("¡Hola, mundo!\\n");\n    return 0;\n}`},ruby:{name:"Ruby",type:"Alto nivel, interpretado",characteristic:"Lenguaje elegante y expresivo, enfocado en la productividad",usage:"Desarrollo web (Ruby on Rails), scripting, automatización",code:`# Ejemplo Ruby\nmensaje = "¡Hola, mundo!"\nputs mensaje\n\ndef saludar(nombre)\n  "Hola, #{nombre}!"\nend`},php:{name:"PHP",type:"Alto nivel, interpretado",characteristic:"Lenguaje especializado en desarrollo web del lado del servidor",usage:"Desarrollo web backend, sitios web dinámicos, APIs web",code:`<?php\n// Ejemplo PHP\n$mensaje = "¡Hola, mundo!";\necho $mensaje;\n\nfunction saludar($nombre) {\n    return "Hola, " . $nombre . "!";\n}\n?>`},cpp:{name:"C++",type:"Bajo/Alto nivel, compilado",characteristic:"Extensión de C con programación orientada a objetos",usage:"Videojuegos, aplicaciones de escritorio, sistemas embebidos",code:`// Ejemplo C++\n#include <iostream>\nusing namespace std;\n\nint main() {\n    cout << "¡Hola, mundo!" << endl;\n    return 0;\n}`},python:{name:"Python",type:"Alto nivel, interpretado",characteristic:"Lenguaje simple y legible, ideal para principiantes",usage:"Ciencia de datos, inteligencia artificial, desarrollo web, automatización",code:`# Ejemplo Python\nmensaje = "¡Hola, mundo!"\nprint(mensaje)\n\ndef saludar(nombre):\n    return f"Hola, {nombre}!"`},html:{name:"HTML",type:"Lenguaje de marcado",characteristic:"Estructura y contenido de páginas web",usage:"Desarrollo web, creación de páginas web, estructura de contenido",code:`<!-- Ejemplo HTML -->\n<!DOCTYPE html>\n<html>\n<head>\n    <title>Mi Página</title>\n</head>\n<body>\n    <h1>¡Hola, mundo!</h1>\n    <p>Esta es mi primera página web.</p>\n</body>\n</html>`},csharp:{name:"C#",type:"Alto nivel, compilado",characteristic:"Lenguaje moderno de Microsoft para el ecosistema .NET",usage:"Aplicaciones Windows, desarrollo web, videojuegos (Unity)",code:`// Ejemplo C#\nusing System;\n\nclass Program {\n    static void Main() {\n        Console.WriteLine("¡Hola, mundo!");\n    }\n}`},java:{name:"Java",type:"Alto nivel, compilado a bytecode",characteristic:"Multiplataforma, robusto y orientado a objetos",usage:"Aplicaciones empresariales, Android, aplicaciones web",code:`// Ejemplo Java\npublic class HolaMundo {\n    public static void main(String[] args) {\n        System.out.println("¡Hola, mundo!");\n    }\n}`},css:{name:"CSS",type:"Lenguaje de estilos",characteristic:"Define la presentación y diseño de páginas web",usage:"Diseño web, estilos visuales, layouts responsivos",code:`/* Ejemplo CSS */\nbody {\n    font-family: Arial, sans-serif;\n    background-color: #f0f0f0;\n}\n\nh1 {\n    color: #333;\n    text-align: center;\n}`}};
+
+  function createStars(){const s=document.getElementById('stars');function add(){const st=document.createElement('div');st.className='star';st.innerHTML='⭐';st.style.left=Math.random()*100+'%';st.style.animationDuration=(Math.random()*3+2)+'s';st.style.animationDelay=Math.random()*2+'s';s.appendChild(st);setTimeout(()=>{if(st.parentNode)st.parentNode.removeChild(st)},5000)}setInterval(add,300)}createStars();
+
+  function showLanguageInfo(l){const d=languageData[l];document.getElementById('modalContent').innerHTML=`<h2>${d.name}</h2><p><strong>Tipo:</strong>${d.type}</p><p><strong>Característica:</strong>${d.characteristic}</p><p><strong>Uso:</strong>${d.usage}</p><h3>Código de ejemplo:</h3><div class="code-example">${d.code}</div>`;document.getElementById('languageModal').style.display='block';}
+  function closeModal(){document.getElementById('languageModal').style.display='none';}
+  window.onclick=function(e){if(e.target===document.getElementById('languageModal'))closeModal();};
+  </script>
+</body>
+</html>
